@@ -818,13 +818,13 @@
     import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, query, orderBy, where, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAKrh8lqFa6gnXTQiUq7wbnSh62D8F3YFs",
-      authDomain: "tajer-8d3d0.firebaseapp.com",
-      projectId: "tajer-8d3d0",
-      storageBucket: "tajer-8d3d0.firebasestorage.app",
-      messagingSenderId: "941872442996",
-      appId: "1:941872442996:web:c36d0f36ffe105c5a22b21",
-      measurementId: "G-FXCRLMZTZY"
+      apiKey: "AIzaSyBaYxQgbaaMUbp0OClxHfFP06_ReOz_AL4",
+      authDomain: "harajk-34427.firebaseapp.com",
+      projectId: "harajk-34427",
+      storageBucket: "harajk-34427.firebasestorage.app",
+      messagingSenderId: "239963567643",
+      appId: "1:239963567643:web:b34844c71295de245a6abe",
+      measurementId: "G-E5B6PVFQ65"
     };
 
     const ADMIN_EMAIL = "Aboodnader52523284@gmail.com".toLowerCase();
@@ -1077,7 +1077,6 @@
         loginBtn.textContent = "جاري التحويل...";
       }
 
-      // في الجوال أو المتصفحات المدمجة (مثل إنستقرام/تيك توك/واتساب) نستخدم إعادة التوجيه مباشرة
       if (isMobileBrowser()) {
         try {
           await signInWithRedirect(auth, googleProvider);
