@@ -904,10 +904,6 @@
     let olderCategory = "الكل";
     let selectedPlan = { name: "شهري", price: "1.50 د.ك", days: 30 };
 
-    function isMobileBrowser() {
-      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
-    }
-
     window.slideCarousel = (gridId, delta) => {
       const el = document.getElementById(gridId);
       if (!el) return;
@@ -1074,21 +1070,7 @@
       const loginBtn = document.getElementById("loginBtn");
       if (loginBtn) {
         loginBtn.disabled = true;
-        loginBtn.textContent = "جاري التحويل...";
-      }
-
-      if (isMobileBrowser()) {
-        try {
-          await signInWithRedirect(auth, googleProvider);
-          return;
-        } catch (e) {
-          if (loginBtn) {
-            loginBtn.disabled = false;
-            loginBtn.textContent = "تسجيل الدخول بـ Google";
-          }
-          alert(`تعذر التوجيه لتسجيل الدخول (${e.code || "error"}): ${e.message}`);
-          return;
-        }
+        loginBtn.textContent = "جاري الدخول...";
       }
 
       try {
@@ -1098,18 +1080,26 @@
           e &&
           (
             e.code === "auth/popup-blocked" ||
-            e.code === "auth/operation-not-supported-in-this-environment" ||
-            e.code === "auth/cancelled-popup-request"
+            e.code === "auth/operation-not-supported-in-this-environment"
           )
         ) {
-          await signInWithRedirect(auth, googleProvider);
-          return;
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirectError) {
+            if (loginBtn) {
+              loginBtn.disabled = false;
+              loginBtn.textContent = "تسجيل الدخول بـ Google";
+            }
+            alert(`تعذر التوجيه لتسجيل الدخول (${redirectError.code || "error"}): ${redirectError.message}`);
+            return;
+          }
         }
         if (loginBtn) {
           loginBtn.disabled = false;
           loginBtn.textContent = "تسجيل الدخول بـ Google";
         }
-        if (e && e.code !== "auth/popup-closed-by-user") {
+        if (e && e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") {
           alert(`تعذر تسجيل الدخول عبر Google (${e.code || "error"}): ${e.message}`);
         }
       }
@@ -1512,4 +1502,3 @@
   </script>
 </body>
 </html>
-
